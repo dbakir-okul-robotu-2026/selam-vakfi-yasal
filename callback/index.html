@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>TikTok Yetkilendirme Kodu — Selam Vakfı Medya</title>
+  <link rel="stylesheet" href="../assets/stil.css">
+</head>
+<body>
+  <header><img src="../assets/vakif_logo.png" alt="Selam Vakfı logosu"><a href="../">Selam Vakfı Medya</a></header>
+  <h1>TikTok Yetkilendirme Sonucu</h1>
+  <div id="sonuc"><p>Kod okunuyor…</p></div>
+  <p class="uyari">Bu sayfa kodu <strong>hiçbir sunucuya göndermez</strong>; yalnızca sizin tarayıcınızda gösterir. Kod tek kullanımlıktır ve birkaç dakika içinde geçersiz olur.
+  Kodu kopyalayıp <em>GitHub → Actions → Selam Vakfı 7/24 Otonom Sosyal Medya → Run workflow (İş akışını çalıştır)</em> ekranındaki <code>tiktok_oauth_code</code> alanına yapıştırın.</p>
+  <p class="meta">This page only displays the one-time OAuth code locally in your browser. Nothing is sent or stored.</p>
+  <footer><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Service</a></footer>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var kutu = document.getElementById("sonuc");
+      var hata = p.get("error");
+      var kod = p.get("code");
+      function el(tag, metin, sinif) { var e = document.createElement(tag); if (sinif) e.className = sinif; e.textContent = metin; return e; }
+      kutu.textContent = "";
+      if (hata) {
+        kutu.appendChild(el("p", "TikTok bir hata döndürdü: " + hata));
+        var a = p.get("error_description"); if (a) kutu.appendChild(el("p", a, "meta"));
+      } else if (kod) {
+        kutu.appendChild(el("p", "Yetkilendirme kodunuz (code):"));
+        var k = el("div", kod, "kod"); k.id = "kod"; kutu.appendChild(k);
+        var b = el("button", "Kodu kopyala");
+        b.onclick = function () {
+          navigator.clipboard.writeText(kod).then(function () { b.textContent = "Kopyalandı ✓"; });
+        };
+        kutu.appendChild(b);
+        var s = p.get("state"); if (s) kutu.appendChild(el("p", "state: " + s, "meta"));
+        var sc = p.get("scopes"); if (sc) kutu.appendChild(el("p", "İzinler (scopes): " + sc, "meta"));
+        // Kodu adres çubuğundan ve tarayıcı geçmişinden temizle
+        try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+      } else {
+        kutu.appendChild(el("p", "Adres çubuğunda yetkilendirme kodu bulunamadı. Bu sayfa TikTok OAuth geri dönüş (redirect) adresidir."));
+      }
+    })();
+  </script>
+</body>
+</html>
